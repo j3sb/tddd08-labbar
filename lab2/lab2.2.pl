@@ -2,12 +2,8 @@
 % X is the middle element in the list Xs
 middle(X, [X]).
 middle(X, [First|Xs]) :-
-    print("2"),print(First), print("-"), print(Xs), nl,
-    middle(X, Middle),
-    print("middle: "), print(Middle), nl,middle: "[_15136,_13518,_15170]
-    sleep(1),
     append(Middle, [Last], Xs),
-    print("appended"), print(Middle), print(Last), nl.
+    middle(X, Middle).
 
 start:- middle(X, [a,b,c]).
 
