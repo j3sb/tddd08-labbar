@@ -1,31 +1,46 @@
-% get_id?
-% set_id?
 % eval_command?
-% while not?
 % finish b(E < E)... and not?
 % finish eval_expr(E * E)...
 
 id(I):- atom(I).
 num(N):- integer(N).
 
-b(tt, In).
+b(tt, _).
 b(E1 > E2, In):-
-    eval_expr(E1, O1, In),
-    eval_expr(E2, O2, In),
+    eval_expr(E1, num(O1), In),
+    eval_expr(E2, num(O2), In),
     O1 > O2.
 
-not(ff, In).
+not(ff, _).
 not(E1 > E2, In):-
-    eval_expr(E1, O1, In),
-    eval_expr(E2, O2, In),
-    O1 < O2.
+    eval_expr(E1, num(O1), In),
+    eval_expr(E2, num(O2), In),
+    O1 =< O2.
 
 eval_expr(num(N), num(N), In).
 eval_expr(id(I), Out, In):- get_id(I, In, Out).
-eval_expr(E + E, O, In):-
-    eval_expr(E1, O1, In),
-    eval_expr(E2, O2, In),
+eval_expr(E1 + E2, num(O), In):-
+    eval_expr(E1, num(O1), In),
+    eval_expr(E2, num(O2), In),
     O is O1 + O2.
+
+
+eval_expr(E1 - E2, num(O), In):-
+    eval_expr(E1, num(O1), In),
+    eval_expr(E2, num(O2), In),
+    O is O1 - O2.
+
+
+eval_expr(E1 * E2, num(O), In):-
+    eval_expr(E1, num(O1), In),
+    eval_expr(E2, num(O2), In),
+    O is O1 * O2.
+
+
+eval_expr(E1 / E2, num(O), In):-
+    eval_expr(E1, num(O1), In),
+    eval_expr(E2, num(O2), In),
+    O is O1 / O2.
 
 eval_command(skip, In, In).
 eval_command(set(I, E), In, Out):- 
@@ -36,18 +51,18 @@ eval_command(if(B, Ct, _), In, Out):- b(B, In), eval_command(Ct, In, Out).
 eval_command(if(B, _, Cf), In, Out):- not(B, In), eval_command(Cf, In, Out).
 
 eval_command(while(B, C), In, Out):- b(B, In), eval_command(C, In, Out1), eval_command(while(B, C), Out1, Out).
-eval_command(while(B, C), In, Out):- not(B, In). % ?
+eval_command(while(B, C), In, In):- not(B, In). % ?
 
 
-eval_command(seq(C1, C2)):- eval_command(C1, In, Out1), eval_command(C2, Out1, Out).
+eval_command(seq(C1, C2), In, Out):- eval_command(C1, In, Out1), eval_command(C2, Out1, Out).
 
-% [x=3]
-% set(id(x), 99)
-% [x=99, x=3]
-% get_id will get the first instance of x=...
-set_id(id(I), O, In, Out):- Out is [I=O|In]. % ???
+set_id(I, num(O), [I=X|T], [I=O|T]). % replace
+set_id(I, num(O), [], [I=O]). % append if not found
+set_id(I, N, [J=X|T], [J=X|Out]):- I \= J, set_id(I, N, T, Out). % use dif instead?
 
-get_id(I, [I|_], Out):- Out is I. % ???
+get_id(I, [I=X|_], num(X)).
 get_id(I, [_|T], Out):- get_id(I, T, Out).
 
 execute(In, P, Out):- eval_command(P, In, Out).
+
+% seq(set(y,num(1)),while(id(x) > num(1),seq(set(y, id(y) * id(x)),set(x, id(x) - num(1)))))
