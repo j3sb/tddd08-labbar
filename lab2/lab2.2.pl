@@ -3,11 +3,12 @@
 
 middle(X, [First|Xs]) :-
     middle(X, Middle),
-    append(Middle, [Last], Xs). % remove last element
+    append(Middle, [Last], Xs),
+    First. % remove last element
 middle(X, [X]).
-    
-start:- middle(a, X).
 
+start:- middle(A, [a,b,c]).
+    
 % ordering 1
 % middle(A, [a,b,c]).
 % works as expected finds middle and finds all lists with a in the middle.
