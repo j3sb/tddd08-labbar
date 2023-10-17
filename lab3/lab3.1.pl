@@ -5,7 +5,6 @@
 %  [quoted(true),numbervars(true),portrayed(true),max_depth(100)]).
 
 
-% pgm --> cmd.
 pgm(seq(C, Ps)) --> cmd(C), [;], pgm(Ps).
 pgm(C) --> cmd(C).
 
@@ -32,11 +31,9 @@ parse(Tokens, Out):-
 
 run(In, String, Out):-
     scan_swi_prolog(String, Tokens), !,
-    writeln(Tokens),
     parse(Tokens, AbstStx), !,
-    writeln(AbstStx),
-    execute(In, AbstStx, Out),
-    writeln(Out).
+    execute(In, AbstStx, Out).
 
 
 % run([x=3], "y:=1; z:=0; while x>z do z:=z+1; y:=y*z od", O).
+% O = [x=3, y=6, z=3].
