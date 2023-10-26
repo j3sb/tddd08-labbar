@@ -1,24 +1,37 @@
 :- use_module(clpfd).
 
 % easy example
-container(a,2,2).
-container(b,4,1).
-container(c,2,2).
-container(d,1,1).
+% container(a,2,2).
+% container(b,4,1).
+% container(c,2,2).
+% container(d,1,1).
 
-on(a,d).
-on(b,c).
-on(c,d).
+% on(a,d).
+% on(b,c).
+% on(c,d).
+
+% ?- schedule(W, E, C, S).
+% [1,0,1,3]
+% W = E, E = 4,
+% C = 16,
+% S = [1, 0, 1, 3] .
 
 % large example
-% container(aa, 2, 2). container(ab, 3, 2).
-% container(ac, 5, 5). container(ba, 6, 2).
-% container(bb, 1, 2). container(bc, 3, 3).
-% container(ca, 3, 2). container(cb, 5, 2).
-% container(cc, 2, 3).
-% on(aa, ba). on(ab, ba). on(ab, bb). on(ac, ba).
-% on(ac, bb). on(ac, bc). on(ba, ca). on(ba, cb).
-% on(bb, cb). on(bc, cb). on(bc, cc).
+container(aa, 2, 2). container(ab, 3, 2).
+container(ac, 5, 5). container(ba, 6, 2).
+container(bb, 1, 2). container(bc, 3, 3).
+container(ca, 3, 2). container(cb, 5, 2).
+container(cc, 2, 3).
+on(aa, ba). on(ab, ba). on(ab, bb). on(ac, ba).
+on(ac, bb). on(ac, bc). on(ba, ca). on(ba, cb).
+on(bb, cb). on(bc, cb). on(bc, cc).
+
+% ?- schedule(W, E, C ,S).
+% [5,7,0,9,11,5,11,14,11]
+% W = 6,
+% E = 16,
+% C = 96,
+% S = [5, 7, 0, 9, 11, 5, 11, 14, 11] .
 
 
 % StartTimes = [5, 7, 0, 9, 11, 5, 11, 14, 11] works

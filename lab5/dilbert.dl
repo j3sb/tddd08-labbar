@@ -1,0 +1,15 @@
+man(dilbert).
+man(wally).
+bachelor(X) :- man(X), not husband(X).
+husband(X) :- man(X), not bachelor(X).
+
+% We expect it to output all possible combinations of the rules above.
+
+% output
+% {man(dilbert), man(wally), bachelor(dilbert), bachelor(wally)}
+
+% {man(dilbert), man(wally), husband(dilbert), bachelor(wally)}
+
+% {man(dilbert), man(wally), bachelor(dilbert), husband(wally)}
+
+% {man(dilbert), man(wally), husband(dilbert), husband(wally)}
