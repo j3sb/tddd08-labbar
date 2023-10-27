@@ -9,7 +9,7 @@ right_side(N, O):- O is 3-N.
 % is true if the missionaries don't get eaten
 not_eaten(0, LK):- right_side(0, RM), right_side(LK, RK), RM >= RK.
 not_eaten(3, LK):- 3 >= LK.
-not_eaten(LM, LK):- LM >= LK, right_side(LM, RM), right_side(LK, RK), RM >= RK.
+not_eaten(LM, LK):- LM =\= 0, LM =\= 3, LM >= LK, right_side(LM, RM), right_side(LK, RK), RM >= RK.
 
 
 % the definition of a legal transition
@@ -38,7 +38,7 @@ search(Initial, Goal):- bfs([[Initial]], Goal, Path), print(Path).
 
 bfs([[Goal| Branch]| Branches], Goal, [Goal| Branch]).
 bfs([[Leaf| Branch]| Branches], Goal, OutPath):-
-    findall(NextState, transition(Leaf, NextState), States),
+    findall(NextState, (transition(Leaf, NextState), \+ member(NextState, Branch)), States),
     expand([Leaf|Branch], States, Expanded),
     append(Branches, Expanded, NewBranches),
     bfs(NewBranches, Goal, OutPath).
@@ -50,4 +50,14 @@ expand(X, [], []).
 expand(X, [Y| Z], [[Y| X] | W]):-
     expand(X, Z, W).
 
-% search(state(3,3,left), state(0,0,_)).
+% ?- search(state(3,3,left), state(0,0,_)).
+
+% [state(0,0,right),state(1,1,left),state(0,1,right),state(0,3,left),state(0,2,right),state(2,2,left),state(1,1,right),state(3,1,left),state(3,0,right),state(3,2,left),state(3,1,right),state(3,3,left)]
+% true ;
+% [state(0,0,right),state(0,2,left),state(0,1,right),state(0,3,left),state(0,2,right),state(2,2,left),state(1,1,right),state(3,1,left),state(3,0,right),state(3,2,left),state(3,1,right),state(3,3,left)]
+% true ;
+% [state(0,0,right),state(1,1,left),state(0,1,right),state(0,3,left),state(0,2,right),state(2,2,left),state(1,1,right),state(3,1,left),state(3,0,right),state(3,2,left),state(2,2,right),state(3,3,left)]
+% true ;
+% [state(0,0,right),state(0,2,left),state(0,1,right),state(0,3,left),state(0,2,right),state(2,2,left),state(1,1,right),state(3,1,left),state(3,0,right),state(3,2,left),state(2,2,right),state(3,3,left)]
+% true ;
+% false.
