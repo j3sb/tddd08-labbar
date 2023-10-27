@@ -28,9 +28,9 @@ transition(state(LM, LK, right), state(LM, New_LK, left)):- right_side(LK, RK), 
 transition(state(LM, LK, right), state(LM, New_LK, left)):- right_side(LK, RK), RK >= 2, New_LK is LK + 2, not_eaten(LM, New_LK).
 
 % both 1 missonary and one kanibal
-transition(state(LM, LK, left), state(New_LM, New_LK, right)):- LM >= 1, LK >= 1, New_LK is LK - 1, New_LM is LM - 1, not_eaten(LM, New_LK).
+transition(state(LM, LK, left), state(New_LM, New_LK, right)):- LM >= 1, LK >= 1, New_LK is LK - 1, New_LM is LM - 1, not_eaten(New_LM, New_LK).
 
-transition(state(LM, LK, right), state(New_LM, New_LK, left)):- right_side(LM, RM), right_side(LK, RK), RK >= 1, RM >= 1, New_LK is LK + 1, New_LM is LK + 1, not_eaten(New_LM, New_LK).
+transition(state(LM, LK, right), state(New_LM, New_LK, left)):- right_side(LM, RM), right_side(LK, RK), RK >= 1, RM >= 1, New_LK is LK + 1, New_LM is LM + 1, not_eaten(New_LM, New_LK).
 
 
 % the actual bfs search
@@ -50,6 +50,4 @@ expand(X, [], []).
 expand(X, [Y| Z], [[Y| X] | W]):-
     expand(X, Z, W).
 
-% search(state(3,3,left), state(0,3,_)).
-% [state(0,3,left),state(0,2,right),state(2,2,left),state(2,1,right),state(3,2,left),state(3,1,right),state(3,3,left)]
-% true. 
+% search(state(3,3,left), state(0,0,_)).
