@@ -9,7 +9,7 @@ right_side(N, O):- O is 3-N.
 % is true if the missionaries don't get eaten
 not_eaten(0, LK):- right_side(0, RM), right_side(LK, RK), RM >= RK.
 not_eaten(3, LK):- 3 >= LK.
-not_eaten(LM, LK):- LM >= LK, right_side(LM, RM), right_side(LK, RK), RM >= RK.
+not_eaten(LM, LK):- LM =\= 0, LM =\= 3, LM >= LK, right_side(LM, RM), right_side(LK, RK), RM >= RK.
 
 
 % the definition of a legal transition
